@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4F8C">
+  <meta name="description" content="AeroAxis 手机网页版：看客机照片的局部，猜具体机型、首飞年份和涂装航司总部。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AeroAxis">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>AeroAxis · 飞机三轴猜谜</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="./vendor/leaflet/leaflet.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-action="go-home" aria-label="AeroAxis 首页">
+      <img src="./icons/icon-192.png" alt="">
+      <span>AeroAxis</span>
+      <span class="brand-sub">手机版</span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="home-btn" data-action="go-home" aria-label="返回首页" title="返回首页" hidden>🏠</button>
+      <button type="button" class="icon-btn" id="sound-toggle" data-action="toggle-sound" aria-label="关闭音效" title="关闭音效">🔈</button>
+    </div>
+  </header>
+
+  <main id="app" class="app" aria-live="polite"></main>
+
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <div id="modal-root" hidden></div>
+  <div id="lightbox-root" hidden></div>
+
+  <div id="boot" class="boot">
+    <img src="./icons/icon-192.png" alt="">
+    <div class="boot-title">AeroAxis</div>
+    <div class="boot-sub">看局部 · 认机型 · 定年代 · 找总部</div>
+    <div class="boot-spinner" aria-hidden="true"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center">AeroAxis 需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

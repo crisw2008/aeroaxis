@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-28T15:55:48",
+  "games_played": 9,
+  "rounds_played": 44,
+  "xp": 2269.063682195936,
+  "bests": {
+    "total": {
+      "value": 394.60670149991654,
+      "rounds": 5,
+      "date": "2026-11-28T15:55:48"
+    },
+    "avg": {
+      "value": 78.92134029998331,
+      "rounds": 5,
+      "date": "2026-11-28T15:55:48"
+    }
+  },
+  "models": {
+    "Boeing 717-200": {
+      "seen": 1,
+      "exact": 0,
+      "best": 12.036339421204998,
+      "first_seen": "2026-11-15T14:50:12",
+      "last_seen": "2026-11-15T14:50:12"
+    },
+    "Boeing 737-400": {
+      "seen": 2,
+      "exact": 0,
+      "best": 75.08886379435488,
+      "first_seen": "2026-11-15T15:01:04",
+      "last_seen": "2026-11-15T18:11:22"
+    },
+    "Boeing 787-9": {
+      "seen": 3,
+      "exact": 1,
+      "best": 88.32753344301787,
+      "first_seen": "2026-11-15T15:02:00",
+      "last_seen": "2026-11-28T15:44:44"
+    },
+    "Boeing 747-8": {
+      "seen": 1,
+      "exact": 0,
+      "best": 60.802576175332,
+      "first_seen": "2026-11-15T15:02:54",
+      "last_seen": "2026-11-15T15:02:54"
+    },
+    "Airbus A350-900": {
+      "seen": 2,
+      "exact": 2,
+      "best": 99.42822822601946,
+      "first_seen": "2026-11-15T15:03:41",
+      "last_seen": "2026-11-28T15:50:17"
+    },
+    "ATR 72-600": {
+      "seen": 3,
+      "exact": 1,
+      "best": 33.38756933256607,
+      "first_seen": "2026-11-15T15:04:22",
+      "last_seen": "2026-11-15T22:20:52"
+    },
+    "Boeing 767-300": {
+      "seen": 1,
+      "exact": 1,
+      "best": 32.02416673296381,
+      "first_seen": "2026-11-15T15:10:08",
+      "last_seen": "2026-11-15T15:10:08"
+    },
+    "Boeing 777-200": {
+      "seen": 1,
+      "exact": 1,
+      "best": 78.28745221819271,
+      "first_seen": "2026-11-15T15:14:24",
+      "last_seen": "2026-11-15T15:14:24"
+    },
+    "Boeing 737 MAX 8": {
+      "seen": 2,
+      "exact": 0,
+      "best": 55.79486033135975,
+      "first_seen": "2026-11-15T15:19:12",
+      "last_seen": "2026-11-15T22:24:54"
+    },
+    "Airbus A340-600": {
+      "seen": 1,
+      "exact": 1,
+      "best": 42.85990785443478,
+      "first_seen": "2026-11-15T15:25:55",
+      "last_seen": "2026-11-15T15:25:55"
+    },
+    "Boeing 727-200": {
+      "seen": 2,
+      "exact": 1,
+      "best": 95.50160434110482,
+      "first_seen": "2026-11-15T15:49:51",
+      "last_seen": "2026-11-15T16:18:31"
+    },
+    "Airbus A321ceo": {
+      "seen": 1,
+      "exact": 0,
+      "best": 34.74095945129797,
+      "first_seen": "2026-11-15T15:59:02",
+      "last_seen": "2026-11-15T15:59:02"
+    },
+    "Airbus A330-200": {
+      "seen": 1,
+      "exact": 1,
+      "best": 80.01753412683269,
+      "first_seen": "2026-11-15T16:02:15",
+      "last_seen": "2026-11-15T16:02:15"
+    },
+    "Airbus A350-1000": {
+      "seen": 1,
+      "exact": 0,
+      "best": 0.06708705723526659,
+      "first_seen": "2026-11-15T16:02:28",
+      "last_seen": "2026-11-15T16:02:28"
+    },
+    "Boeing 787-8": {
+      "seen": 1,
+      "exact": 0,
+      "best": 30.00221806397733,
+      "first_seen": "2026-11-15T16:02:37",
+      "last_seen": "2026-11-15T16:02:37"
+    },
+    "Boeing 747-400F": {
+      "seen": 1,
+      "exact": 0,
+      "best": 49.00881598995068,
+      "first_seen": "2026-11-15T16:02:56",
+      "last_seen": "2026-11-15T16:02:56"
+    },
+    "Airbus A380-800": {
+      "seen": 3,
+      "exact": 2,
+      "best": 96.37056539978569,
+      "first_seen": "2026-11-15T16:17:49",
+      "last_seen": "2026-11-28T15:46:50"
+    },
+    "Douglas DC-3": {
+      "seen": 2,
+      "exact": 1,
+      "best": 34.86857560323494,
+      "first_seen": "2026-11-15T16:22:02",
+      "last_seen": "2026-11-15T18:15:24"
+    },
+    "Airbus A300": {
+      "seen": 1,
+      "exact": 1,
+      "best": 51.60192193804585,
+      "first_seen": "2026-11-15T16:34:50",
+      "last_seen": "2026-11-15T16:34:50"
+    },
+    "Boeing 737-200": {
+      "seen": 2,
+      "exact": 2,
+      "best": 99.96929936484447,
+      "first_seen": "2026-11-15T16:38:39",
+      "last_seen": "2026-11-15T16:47:03"
+    },
+    "Bombardier CRJ900": {
+      "seen": 1,
+      "exact": 1,
+      "best": 38.031205918906714,
+      "first_seen": "2026-11-15T16:42:09",
+      "last_seen": "2026-11-15T16:42:09"
+    },
+    "Airbus A320ceo": {
+      "seen": 2,
+      "exact": 2,
+      "best": 67.3111421211598,
+      "first_seen": "2026-11-15T18:10:22",
+      "last_seen": "2026-11-28T15:42:18"
+    },
+    "Boeing 777-300ER": {
+      "seen": 1,
+      "exact": 0,
+      "best": 48.407079787574354,
+      "first_seen": "2026-11-15T18:13:01",
+      "last_seen": "2026-11-15T18:13:01"
+    },
+    "Boeing 747-400": {
+      "seen": 2,
+      "exact": 2,
+      "best": 89.73649641847979,
+      "first_seen": "2026-11-15T18:52:11",
+      "last_seen": "2026-11-15T22:10:29"
+    },
+    "Boeing 757-200": {
+      "seen": 1,
+      "exact": 1,
+      "best": 83.264820226349,
+      "first_seen": "2026-11-15T22:12:44",
+      "last_seen": "2026-11-15T22:12:44"
+    },
+    "Airbus A321neo": {
+      "seen": 1,
+      "exact": 0,
+      "best": 59.83732332393528,
+      "first_seen": "2026-11-15T22:16:52",
+      "last_seen": "2026-11-15T22:16:52"
+    },
+    "Tupolev Tu-154": {
+      "seen": 1,
+      "exact": 1,
+      "best": 58.20656583537395,
+      "first_seen": "2026-11-15T22:22:53",
+      "last_seen": "2026-11-15T22:22:53"
+    },
+    "Airbus A320neo": {
+      "seen": 1,
+      "exact": 0,
+      "best": 40.587277867848464,
+      "first_seen": "2026-11-15T22:25:49",
+      "last_seen": "2026-11-15T22:25:49"
+    },
+    "Airbus A330-900": {
+      "seen": 1,
+      "exact": 0,
+      "best": 50.72965936628123,
+      "first_seen": "2026-11-15T22:27:18",
+      "last_seen": "2026-11-15T22:27:18"
+    },
+    "Airbus A330-200F": {
+      "seen": 1,
+      "exact": 1,
+      "best": 76.15842791270711,
+      "first_seen": "2026-11-28T15:55:42",
+      "last_seen": "2026-11-28T15:55:42"
+    }
+  },
+  "airlines": {
+    "Qatar Airways": {
+      "ident": 1,
+      "last_seen": "2026-11-15T15:03:41"
+    },
+    "British Airways": {
+      "ident": 5,
+      "last_seen": "2026-11-28T15:46:50"
+    },
+    "Lufthansa": {
+      "ident": 2,
+      "last_seen": "2026-11-15T16:47:03"
+    },
+    "Etihad Airways": {
+      "ident": 1,
+      "last_seen": "2026-11-15T16:02:15"
+    },
+    "Japan Airlines": {
+      "ident": 1,
+      "last_seen": "2026-11-15T18:52:11"
+    },
+    "United Airlines": {
+      "ident": 2,
+      "last_seen": "2026-11-15T22:24:54"
+    },
+    "IndiGo": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:16:52"
+    },
+    "US-Bangla Airlines": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:20:52"
+    },
+    "Interflug": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:22:53"
+    },
+    "easyJet": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:25:49"
+    },
+    "ANA": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:26:36"
+    },
+    "TAP Air Portugal": {
+      "ident": 1,
+      "last_seen": "2026-11-15T22:27:18"
+    },
+    "Singapore Airlines": {
+      "ident": 1,
+      "last_seen": "2026-11-28T15:50:17"
+    }
+  },
+  "axes": {
+    "model": {
+      "sum": 19.299999999999997,
+      "count": 27
+    },
+    "year": {
+      "sum": 7.235379601310237,
+      "count": 27
+    },
+    "place": {
+      "sum": 15.951286117420645,
+      "count": 27
+    },
+    "engine": {
+      "sum": 4.800000000000001,
+      "count": 17
+    },
+    "airline": {
+      "sum": 10.0,
+      "count": 10
+    }
+  },
+  "streak": 5,
+  "max_streak": 5,
+  "perfect_games": 0,
+  "engine_exact": 2,
+  "airline_exact": 10,
+  "hints_used": 4,
+  "license_passed": 0,
+  "checkride": {
+    "attempts": 0,
+    "passed": 0,
+    "best_avg": 0.0,
+    "last_date": null
+  },
+  "achievements": {
+    "first_spot": "2026-11-15T16:17:49",
+    "hangar_10": "2026-11-15T16:42:09",
+    "xp_1000": "2026-11-15T16:47:03",
+    "airline_5": "2026-11-15T18:52:11",
+    "airline_ace": "2026-11-15T22:27:18",
+    "rank_captain": "2026-11-28T15:44:44"
+  },
+  "history": [
+    {
+      "ts": "2026-11-15T15:04:42",
+      "total": 230.7313481029273,
+      "avg": 46.146269620585464,
+      "rounds": 5,
+      "axes": {
+        "model": null,
+        "year": null,
+        "place": null,
+        "engine": null,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T15:33:24",
+      "total": 194.18118606139518,
+      "avg": 38.83623721227904,
+      "rounds": 5,
+      "axes": {
+        "model": null,
+        "year": null,
+        "place": null,
+        "engine": null,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T16:03:27",
+      "total": 193.83661468929392,
+      "avg": 38.767322937858786,
+      "rounds": 5,
+      "axes": {
+        "model": null,
+        "year": null,
+        "place": null,
+        "engine": null,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T16:18:37",
+      "total": 36.36582787099093,
+      "avg": 36.36582787099093,
+      "rounds": 1,
+      "axes": {
+        "model": 0.0,
+        "year": 0.4345982085070782,
+        "place": 0.8500290886104658,
+        "engine": null,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T16:42:48",
+      "total": 126.78976086698523,
+      "avg": 42.26325362232841,
+      "rounds": 3,
+      "axes": {
+        "model": 1.0,
+        "year": 0.3587870351354768,
+        "place": 0.14575027853364642,
+        "engine": 0.13333333333333333,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T18:16:59",
+      "total": 322.0462267061097,
+      "avg": 64.40924534122193,
+      "rounds": 5,
+      "axes": {
+        "model": 0.78,
+        "year": 0.2198236131097994,
+        "place": 0.8033954140899062,
+        "engine": null,
+        "airline": null
+      }
+    },
+    {
+      "ts": "2026-11-15T22:23:15",
+      "total": 309.10605004124017,
+      "avg": 61.82121000824803,
+      "rounds": 5,
+      "axes": {
+        "model": 0.72,
+        "year": 0.4584591269645979,
+        "place": 0.48994788079755675,
+        "engine": 0.16,
+        "airline": 1.0
+      }
+    },
+    {
+      "ts": "2026-11-15T22:27:42",
+      "total": 183.4965087899515,
+      "avg": 45.87412719748787,
+      "rounds": 4,
+      "axes": {
+        "model": 0.375,
+        "year": 0.05049881818206512,
+        "place": 0.7331999818454576,
+        "engine": 0.1,
+        "airline": 1.0
+      }
+    },
+    {
+      "ts": "2026-11-28T15:55:48",
+      "total": 394.60670149991654,
+      "avg": 78.92134029998331,
+      "rounds": 5,
+      "axes": {
+        "model": 1.0,
+        "year": 0.18340475100194534,
+        "place": 0.643148202456033,
+        "engine": 0.64,
+        "airline": null
+      }
+    }
+  ]
+}
