@@ -1,6 +1,6 @@
 # AeroAxis 手机网页版
 
-在线试玩：**https://wangkchangky.github.io/aeroaxis/**
+在线试玩：**https://crisw2008.github.io/aeroaxis/**
 
 AeroAxis 是一款飞机三轴猜谜游戏：每回合只看客机照片的一个局部，猜**具体机型**、**该型号首飞年份**和**涂装航司总部**；可选专家模式（发动机）、涂装模式（航司识别）、提示券、机长执照检查、机库与成就系统。
 
