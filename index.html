@@ -20,14 +20,20 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" data-action="go-home" aria-label="AeroAxis 首页">
-      <img src="./icons/icon-192.png" alt="">
-      <span>AeroAxis</span>
-      <span class="brand-sub">手机版</span>
-    </a>
-    <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="home-btn" data-action="go-home" aria-label="返回首页" title="返回首页" hidden>🏠</button>
-      <button type="button" class="icon-btn" id="sound-toggle" data-action="toggle-sound" aria-label="关闭音效" title="关闭音效">🔈</button>
+    <div class="topbar-row">
+      <a class="brand" href="#" data-action="go-home" aria-label="AeroAxis 首页">
+        <img src="./icons/icon-192.png" alt="">
+        <span>AeroAxis</span>
+        <span class="brand-sub">手机版</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="home-btn" data-action="go-home" aria-label="返回首页" title="返回首页" hidden>🏠</button>
+        <button type="button" class="icon-btn" id="sound-toggle" data-action="toggle-sound" aria-label="关闭音效" title="关闭音效">🔈</button>
+      </div>
+    </div>
+    <div class="playtime-bar" id="playtime-bar" role="progressbar" aria-label="今日剩余游玩时间" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="每日游玩时间：周日–周五 30 分钟，周六 60 分钟。打开游戏页面并处于前台时计时。">
+      <span class="playtime-text"><span id="playtime-day-label">今日</span>剩余 <b id="playtime-left">--:--</b></span>
+      <span class="playtime-track"><i id="playtime-fill"></i></span>
     </div>
   </header>
 
@@ -36,6 +42,23 @@
   <div id="toast-root" role="status" aria-live="polite"></div>
   <div id="modal-root" hidden></div>
   <div id="lightbox-root" hidden></div>
+
+  <div id="time-warning" class="time-overlay" hidden>
+    <div class="limit-card" role="alertdialog" aria-modal="true" aria-labelledby="time-warning-title">
+      <p class="eyebrow">游玩时间提醒</p>
+      <h2 class="limit-title" id="time-warning-title">今天还剩 <span id="time-warning-left">5:00</span></h2>
+      <p class="note">时间到后游戏会自动锁定；每天本地时间 00:00 重置。每日限额：周日–周五 30 分钟，周六 60 分钟。</p>
+      <button type="button" class="btn btn-primary btn-block" data-action="dismiss-time-warning">知道了</button>
+    </div>
+  </div>
+  <div id="limit-overlay" class="time-overlay" hidden>
+    <div class="limit-card" role="alertdialog" aria-modal="true" aria-labelledby="limit-title">
+      <p class="eyebrow">今日游玩时间已用完</p>
+      <h2 class="limit-title" id="limit-title">今天先休息一下吧</h2>
+      <p class="note">每日限额：周日–周五 30 分钟，周六 60 分钟。明天 00:00 后可以继续玩。</p>
+      <p class="limit-countdown"><span id="limit-countdown">--:--:--</span><small>后重置</small></p>
+    </div>
+  </div>
 
   <div id="boot" class="boot">
     <img src="./icons/icon-192.png" alt="">
