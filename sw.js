@@ -4,7 +4,7 @@
  * 升级代码时不会把用户已经缓存的图片一起丢掉。
  * 构建脚本 tools/build_web.py 会自动改写下面的 VERSION。
  */
-const VERSION = "v1-5644e7582e";
+const VERSION = "v1-d7da88e389";
 const CACHE_PREFIX = "aeroaxis-";
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-v1`;
@@ -26,6 +26,7 @@ const APP_SHELL = [
   "./js/geo.js",
   "./js/store.js",
   "./js/flavor.js",
+  "./js/playtime.js",
   "./vendor/leaflet/leaflet.js",
   "./vendor/leaflet/leaflet.css",
   "./vendor/leaflet/images/layers.png",
