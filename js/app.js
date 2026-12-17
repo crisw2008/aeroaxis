@@ -9,6 +9,16 @@ import * as store from "./store.js";
 import * as ui from "./ui.js";
 import { countryFor } from "./geo.js";
 import { initPlayMap, initResultMap, destroyMap } from "./map.js";
+import {
+  WARN_BEFORE_MS,
+  dayKey,
+  formatRemaining,
+  formatUntilReset,
+  isSaturday,
+  limitMsForDate,
+  msUntilNextMidnight,
+  normalizeDailyUsage,
+} from "./playtime.js";
 
 const {
   escapeHtml,
@@ -120,6 +130,7 @@ let D = null;
 let sound = null;
 let submitting = false;
 let persistTimer = null;
+let playtime = null;
 
 const state = {
   phase: "setup",
@@ -1096,7 +1107,7 @@ function renderSetup(app) {
           : '<button type="button" class="btn btn-secondary btn-block" data-action="install-app">📲 安装到手机主屏幕</button>'
       }
     </div>
-    <p class="note footnote">网页版 · 进度保存在当前浏览器 · 图片来自 Wikimedia Commons，许可与署名见答案页。封面音乐未随网页版分发。</p>
+    <p class="note footnote">网页版 · 进度保存在当前浏览器 · 图片来自 Wikimedia Commons，许可与署名见答案页。封面音乐未随网页版分发。<br>每日游玩时间：周日–周五 30 分钟，周六 60 分钟（打开页面并处于前台时计时；剩余 5 分钟会提醒）。</p>
   </section>`;
 }
 
@@ -2284,6 +2295,9 @@ function handleAction(action, element) {
       updateSoundIcon();
       if (!state.settings.muted) sound.play("click");
       break;
+    case "dismiss-time-warning":
+      hideTimeWarning();
+      break;
     default:
       break;
   }
@@ -2432,6 +2446,259 @@ function initInstallPrompt() {
 }
 
 // ---------------------------------------------------------------------------
+// 每日游玩时长限制
+
+const PLAYTIME_TICK_MS = 1000;
+
+function playtimeSnapshot() {
+  if (!playtime) return null;
+  return {
+    date: playtime.date,
+    usedMs: playtime.usedMs,
+    limitMs: playtime.limitMs,
+    warned: playtime.warned,
+    locked: playtime.locked,
+    remainingMs: Math.max(0, playtime.limitMs - playtime.usedMs),
+  };
+}
+
+function remainingPlaytimeMs() {
+  if (!playtime) return 0;
+  return Math.max(0, playtime.limitMs - playtime.usedMs);
+}
+
+function savePlaytimeState() {
+  if (!playtime) return;
+  store.writeJSON(store.KEYS.playtime, {
+    date: playtime.date,
+    usedMs: Math.round(playtime.usedMs),
+    warned: Boolean(playtime.warned),
+  });
+}
+
+function updatePlaytimeUi(now = new Date()) {
+  if (!playtime) return;
+  const bar = document.getElementById("playtime-bar");
+  const dayLabel = document.getElementById("playtime-day-label");
+  const left = document.getElementById("playtime-left");
+  const fill = document.getElementById("playtime-fill");
+  const limitOverlay = document.getElementById("limit-overlay");
+  const limitLeft = document.getElementById("limit-countdown");
+  const remaining = remainingPlaytimeMs();
+  const fraction = playtime.limitMs > 0 ? remaining / playtime.limitMs : 0;
+  const clampedFraction = Math.max(0, Math.min(1, fraction));
+  if (bar) {
+    bar.classList.toggle("warn", remaining <= WARN_BEFORE_MS && remaining > 0);
+    bar.classList.toggle("danger", remaining <= 60 * 1000);
+    bar.setAttribute("aria-valuenow", String(Math.round(clampedFraction * 100)));
+    bar.setAttribute("aria-valuetext", `每日限额 ${Math.round(playtime.limitMs / 60000)} 分钟，剩余 ${formatRemaining(remaining)}`);
+    bar.title = `每日游玩时间：周日–周五 30 分钟，周六 60 分钟。今日剩余 ${formatRemaining(remaining)}。`;
+  }
+  if (dayLabel) dayLabel.textContent = isSaturday(now) ? "周六" : "今日";
+  if (left) left.textContent = formatRemaining(remaining);
+  if (fill) fill.style.width = `${(clampedFraction * 100).toFixed(2)}%`;
+  if (limitLeft && limitOverlay && !limitOverlay.hidden) {
+    limitLeft.textContent = formatUntilReset(msUntilNextMidnight(now));
+  }
+}
+
+function hideTimeWarning() {
+  const warning = document.getElementById("time-warning");
+  if (warning) warning.hidden = true;
+}
+
+function showTimeWarningIfNeeded(now = new Date()) {
+  if (!playtime || playtime.warned || playtime.locked) return;
+  const remaining = remainingPlaytimeMs();
+  if (remaining <= 0 || remaining > WARN_BEFORE_MS) return;
+  if (document.visibilityState === "hidden") return;
+  playtime.warned = true;
+  const left = document.getElementById("time-warning-left");
+  if (left) left.textContent = formatRemaining(remaining);
+  const warning = document.getElementById("time-warning");
+  if (warning) {
+    warning.hidden = false;
+    const button = warning.querySelector('[data-action="dismiss-time-warning"]');
+    if (button) {
+      window.setTimeout(() => {
+        if (!warning.hidden) button.focus({ preventScroll: true });
+      }, 0);
+    }
+  }
+  savePlaytimeState();
+}
+
+function setPlaytimeLocked(locked) {
+  if (!playtime) return;
+  const overlay = document.getElementById("limit-overlay");
+  const app = document.getElementById("app");
+  const topbar = document.querySelector(".topbar");
+  if (locked) {
+    if (playtime.locked) return;
+    playtime.locked = true;
+    hideTimeWarning();
+    closeModal();
+    closeLightbox();
+    if (overlay) overlay.hidden = false;
+    if (app) app.inert = true;
+    if (topbar) topbar.inert = true;
+    document.body.classList.add("limit-locked");
+    updatePlaytimeUi(new Date());
+  } else {
+    if (!playtime.locked) return;
+    playtime.locked = false;
+    if (overlay) overlay.hidden = true;
+    if (app) app.inert = false;
+    if (topbar) topbar.inert = false;
+    document.body.classList.remove("limit-locked");
+  }
+}
+
+function resetPlaytimeForDay(now = new Date()) {
+  if (!playtime) return;
+  playtime.date = dayKey(now);
+  playtime.limitMs = limitMsForDate(now);
+  playtime.usedMs = 0;
+  playtime.warned = false;
+  playtime.lastTick = Date.now();
+  savePlaytimeState();
+  hideTimeWarning();
+  if (playtime.locked) setPlaytimeLocked(false);
+}
+
+function ensurePlaytimeDay(now = new Date()) {
+  if (!playtime) return false;
+  if (playtime.date === dayKey(now)) return false;
+  resetPlaytimeForDay(now);
+  showToast("新的一天，可以继续玩了。", "ok");
+  return true;
+}
+
+function syncPlaytimeFromStorage(now = new Date()) {
+  if (!playtime) return;
+  if (playtime.date !== dayKey(now)) return;
+  const raw = store.readJSON(store.KEYS.playtime, null);
+  if (!raw || typeof raw !== "object" || raw.date !== playtime.date) return;
+  const used = Number(raw.usedMs);
+  if (Number.isFinite(used)) {
+    playtime.usedMs = Math.max(
+      playtime.usedMs,
+      Math.min(playtime.limitMs, Math.max(0, used))
+    );
+  }
+  if (raw.warned) playtime.warned = true;
+}
+
+function refreshPlaytimeStatus(now = new Date()) {
+  if (!playtime) return;
+  ensurePlaytimeDay(now);
+  if (playtime.usedMs >= playtime.limitMs) {
+    playtime.usedMs = playtime.limitMs;
+    savePlaytimeState();
+    updatePlaytimeUi(now);
+    setPlaytimeLocked(true);
+    return;
+  }
+  if (!playtime.warned && remainingPlaytimeMs() <= WARN_BEFORE_MS) {
+    showTimeWarningIfNeeded(now);
+  }
+  updatePlaytimeUi(now);
+}
+
+function playtimeTick() {
+  if (!playtime) return;
+  const nowMs = Date.now();
+  const now = new Date(nowMs);
+  const dayChanged = ensurePlaytimeDay(now);
+  if (dayChanged) playtime.lastTick = nowMs;
+  const visible = document.visibilityState !== "hidden";
+  if (visible && !playtime.locked) {
+    const delta = Math.max(0, nowMs - playtime.lastTick);
+    if (delta > 0) {
+      playtime.usedMs = Math.min(playtime.limitMs, playtime.usedMs + delta);
+      savePlaytimeState();
+    }
+  }
+  playtime.lastTick = nowMs;
+  if (playtime.usedMs >= playtime.limitMs) {
+    updatePlaytimeUi(now);
+    setPlaytimeLocked(true);
+    return;
+  }
+  if (visible && !playtime.warned && remainingPlaytimeMs() <= WARN_BEFORE_MS) {
+    showTimeWarningIfNeeded(now);
+  }
+  updatePlaytimeUi(now);
+}
+
+function flushPlaytime() {
+  if (!playtime) return;
+  const nowMs = Date.now();
+  if (!playtime.locked && document.visibilityState !== "hidden") {
+    const delta = Math.max(0, nowMs - playtime.lastTick);
+    if (delta > 0) {
+      playtime.usedMs = Math.min(playtime.limitMs, playtime.usedMs + delta);
+    }
+  }
+  playtime.lastTick = nowMs;
+  savePlaytimeState();
+}
+
+function handlePlaytimeVisibilityChange() {
+  if (!playtime) return;
+  const nowMs = Date.now();
+  const now = new Date(nowMs);
+  ensurePlaytimeDay(now);
+  if (document.visibilityState === "visible") {
+    syncPlaytimeFromStorage(now);
+    playtime.lastTick = nowMs;
+    refreshPlaytimeStatus(now);
+  } else {
+    if (!playtime.locked) {
+      const delta = Math.max(0, nowMs - playtime.lastTick);
+      if (delta > 0) {
+        playtime.usedMs = Math.min(playtime.limitMs, playtime.usedMs + delta);
+      }
+    }
+    playtime.lastTick = nowMs;
+    savePlaytimeState();
+    updatePlaytimeUi(now);
+  }
+}
+
+function handlePlaytimeStorage(event) {
+  if (!playtime || event.key !== store.KEYS.playtime) return;
+  const now = new Date();
+  if (playtime.date !== dayKey(now)) {
+    resetPlaytimeForDay(now);
+  }
+  syncPlaytimeFromStorage(now);
+  refreshPlaytimeStatus(now);
+}
+
+function initPlaytimeTracking() {
+  const now = new Date();
+  const raw = store.readJSON(store.KEYS.playtime, null);
+  const normalized = normalizeDailyUsage(raw, now);
+  playtime = {
+    date: normalized.date,
+    limitMs: limitMsForDate(now),
+    usedMs: normalized.usedMs,
+    warned: normalized.warned,
+    locked: false,
+    lastTick: Date.now(),
+    timer: null,
+  };
+  if (!raw || raw.date !== normalized.date) savePlaytimeState();
+  document.addEventListener("visibilitychange", handlePlaytimeVisibilityChange);
+  window.addEventListener("storage", handlePlaytimeStorage);
+  window.addEventListener("pagehide", flushPlaytime);
+  window.addEventListener("beforeunload", flushPlaytime);
+  playtime.timer = window.setInterval(playtimeTick, PLAYTIME_TICK_MS);
+  refreshPlaytimeStatus(now);
+}
+
+// ---------------------------------------------------------------------------
 // 渲染入口
 
 function render() {
@@ -2500,6 +2767,7 @@ export function initApp(data) {
   initInstallPrompt();
 
   render();
+  initPlaytimeTracking();
   const boot = document.getElementById("boot");
   if (boot) {
     boot.classList.add("boot-done");
@@ -2509,5 +2777,6 @@ export function initApp(data) {
     getState: () => state,
     getData: () => D,
     recordById: (id) => D.byId.get(id),
+    getPlaytime: playtimeSnapshot,
   };
 }
