@@ -7,6 +7,7 @@ export const KEYS = {
   history: `${PREFIX}history`,
   active: `${PREFIX}active`,
   settings: `${PREFIX}settings`,
+  playtime: `${PREFIX}playtime`,
 };
 
 const memory = new Map();
